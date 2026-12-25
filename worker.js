@@ -18,8 +18,8 @@ export class BirthdayBook extends DurableObject {
       headers: { 'Authorization': `Bearer ${this.env.SEND_TOKEN}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         project: 'birthday-reminder',
-        title: `Wish ${name} a happy birthday`,
-        body: 'Tap here, then press Done to stop the hourly reminders.',
+        title: `It's ${name}'s birthday 🎂`,
+        body: 'Text them, then tap here and press Done.',
         url: `${this.env.PUBLIC_URL}/done/${token}`,
       }),
       signal: AbortSignal.timeout(20_000),
