@@ -1,4 +1,6 @@
-# birthday-reminder
+<img src="logo.png" width="80" alt="Birthday Reminder logo">
+
+# Birthday Reminder
 
 Hourly iPhone birthday reminders until you tap Done.
 
