@@ -9,7 +9,7 @@
 | Google's secret iCal feed | Rejected. Most birthdays in the calendar are missing from it: 36 of 38 matching titles |
 | Mac job through Orca | Chosen. It ran under launchd (the macOS job scheduler) and sent 36 people |
 
-- 38 yearly all-day titles were found in 2027. Two are the owner's own birthday and are skipped, which leaves 36 people.
+- 38 yearly all-day titles were found in 2027. Two are the owner's own birthday and are skipped, which leaves 36 people. Two entries added to the calendar the same evening were picked up by the next sync (38).
 - 2 January and 3 January 2027 have exactly one person each.
 - Orca returns 20 events per page, which is why long listings seemed to stop early. The job follows every page.
 
