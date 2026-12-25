@@ -1,0 +1,15 @@
+{
+  "name": "birthday-reminder",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-25",
+  // Cloudflare schedules run in UTC, so the Worker wakes every hour and checks the local hour itself.
+  "triggers": { "crons": ["0 * * * *"] },
+  "vars": {
+    // The one time zone setting. Change it to America/New_York after the move, then deploy.
+    "TIME_ZONE": "Europe/Paris",
+    "PUBLIC_URL": "https://birthday-reminder.build-iphone-widget-and-pwa.workers.dev"
+  },
+  "services": [{ "binding": "NOTIFICATIONS", "service": "phone-notifications" }],
+  "durable_objects": { "bindings": [{ "name": "BOOK", "class_name": "BirthdayBook" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BirthdayBook"] }]
+}
