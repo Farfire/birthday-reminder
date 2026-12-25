@@ -19,14 +19,15 @@
 |---|---|
 | Nothing at 7:00, reminders at 8:00, 9:00 and 10:00, none after Done | Fake clock, in `npm test` and in the local Worker with a fake sender |
 | A second person on the same day is still reminded; nothing on the next day | Same |
-| Someone listed twice is reminded once; a repeated run is not sent twice; a failed send is tried again | `npm test` |
+| Someone listed twice is reminded once, "+1mois" entries are ignored; a repeated run is not sent twice; a failed send is tried again | `npm test` |
 | Daylight saving, 29 February, New York time, reset for the next year | `npm test` |
 | Hourly schedule | Real run on Cloudflare at 21:00 on 2026-12-25 |
+| Sending through `phone-notifications` | Live: refused with 503 before the Bark key was set and not counted as sent, then accepted once, and not sent again one minute later in the same hour |
 | Done page | Live at 390x844 in WebKit, light and dark, with an invented person. Opening it changed nothing; pressing the button did |
 
 ## Limits
 
-- No notification has reached an iPhone yet: `phone-notifications` answers 503 until its Bark key is set.
+- The push service accepted one real notification for an invented person. Whether it looks right on the iPhone still has to be confirmed there.
 - A new birthday reaches the Worker only after the Mac has been awake with Orca running. Known birthdays keep working without the Mac, year after year.
 - If the Mac job keeps failing, nothing warns about it. Its log is `~/Library/Logs/birthday-reminder-sync.log`.
 
