@@ -45,7 +45,7 @@ export async function runHour(store, time, timeZone, send) {
       result.sent++;
     } catch (error) {
       result.failed++;
-      console.error('Notification not sent:', error.message);
+      result.lastError = error.message;
     }
   }
   return result;

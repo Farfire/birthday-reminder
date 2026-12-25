@@ -49,7 +49,7 @@ test('a failed send is tried again, a repeated run is not sent twice', async () 
 test('one failing person does not block the next', async () => {
   const { store } = setUp([{ date: '01-02', name: 'Zoe Example' }, { date: '01-02', name: 'Max Sample' }]);
   const result = await runHour(store, new Date('2027-01-02T08:00+01:00'), ZONE, async item => { if (item.name === 'Zoe Example') throw new Error('status 502'); });
-  assert.deepEqual(result, { sent: 1, failed: 1 });
+  assert.deepEqual(result, { sent: 1, failed: 1, lastError: 'status 502' });
 });
 
 test('Done pressed while a notification is being sent is kept', async () => {
@@ -77,7 +77,7 @@ test('reads names from French and English titles', () => {
   const titles = {
     'Zoé Example - Anniversaire': 'Zoé Example', 'Anniversaire Max': 'Max', 'Anniv Max': 'Max', "Anniversaire d'Ana": 'Ana', 'Anniversaire de Max': 'Max',
     "Zoe Example's birthday": 'Zoe Example', 'Birthday: Max': 'Max', 'Max - Birthday': 'Max', 'Happy birthday Max!': 'Max',
-    'Joyeux anniversaire !': '', 'Max & Zoe, 1-year anniversary': '', 'Dentist': '',
+    'Anniv Max +1mois': '', 'Joyeux anniversaire !': '', 'Max & Zoe, 1-year anniversary': '', 'Dentist': '',
   };
   for (const [title, name] of Object.entries(titles)) assert.equal(nameFrom(title), name, title);
 });
@@ -90,10 +90,11 @@ test('keeps yearly all-day birthdays, once per person', () => {
     event('Max Sample - Anniversaire', '2027-01-02'),
     event('Joyeux anniv Zoe', '2027-01-05T10:00:00+01:00', { allDay: false }),
     event('Anniv Tim', '2027-09-09', { recurring: false }),
-    event('Anniv Ana +1 month', '2027-05-01'), event('Anniv Ana +1 month', '2027-06-01'),
+    event('Anniv Ana (monthly)', '2027-05-01'), event('Anniv Ana (monthly)', '2027-06-01'),
+    event('Kim - Anniversaire', '2027-06-15'), event('Anniv Kim +1mois', '2027-06-15'),
     event('Lea - Anniversaire', '2027-02-28'), event('Lea - Anniversaire', '2028-02-29'),
     event('Owner Person - Anniversaire', '2027-08-08'),
   ], 'Owner Person'), [
-    { date: '01-02', name: 'Zoe Example' }, { date: '01-02', name: 'Max Sample' }, { date: '02-29', name: 'Lea' },
+    { date: '01-02', name: 'Zoe Example' }, { date: '01-02', name: 'Max Sample' }, { date: '02-29', name: 'Lea' }, { date: '06-15', name: 'Kim' },
   ]);
 });

@@ -2,8 +2,11 @@
 
 const WORD = /(?:['’]s\s+)?(?:\b(?:joyeux|happy)\s+)?\b(?:anniversaire|anniv|birthday|bday)\b(?:\s+(?:de|of)\s|\s+d['’])?/i;
 
+// "Anniv Max +1mois" marks a month after the birthday, not a birthday.
+const OFFSET = /\+\s*\d+\s*(?:mois|months?)/i;
+
 export function nameFrom(title) {
-  if (!WORD.test(title)) return '';
+  if (!WORD.test(title) || OFFSET.test(title)) return '';
   return title.replace(WORD, ' ').replace(/\s+/g, ' ').replace(/^[\s\-–—:!,.]+|[\s\-–—:!,.]+$/g, '');
 }
 
