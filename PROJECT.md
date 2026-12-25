@@ -15,6 +15,7 @@ On someone's birthday, remind Fabian on his iPhone every hour from 8:00 until he
 ## Chosen approach
 
 - A small Cloudflare Worker, `birthday-reminder`, with an hourly schedule and a small store for who is done.
+- A Mac job sends the birthdays of the next 12 months to the Worker, which keeps them by day and month. Google's secret iCal feed was rejected: checked on 2026-12-25, it leaves out these birthday events.
 - Notifications are sent only through the `phone-notifications` project, with `project: "birthday-reminder"`. Its `PROJECT.md` defines the contract.
 
 ## Privacy
